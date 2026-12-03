@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div>
+        <h1>My Dashboard</h1>
+        <p class="subtitle">Welcome back, Alex!</p>
+      </div>
+      <div class="avatar">A</div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- 4 Metric Cards -->
+      <section class="stats-grid">
+        <div class="stat-card card-blue">
+          <div class="card-top">
+            <span class="stat-label">Workouts This Week</span>
+            <span class="card-icon">🏋️</span>
+          </div>
+          <h2 class="stat-value">4</h2>
+        </div>
+
+        <div class="stat-card card-teal">
+          <div class="card-top">
+            <span class="stat-label">Active Streak</span>
+            <span class="card-icon">🔥</span>
+          </div>
+          <h2 class="stat-value">12 Days</h2>
+        </div>
+
+        <div class="stat-card card-purple">
+          <div class="card-top">
+            <span class="stat-label">Total Minutes</span>
+            <span class="card-icon">⏱️</span>
+          </div>
+          <h2 class="stat-value">255</h2>
+        </div>
+
+        <div class="stat-card card-orange">
+          <div class="card-top">
+            <span class="stat-label">Goal Progress</span>
+            <span class="card-icon">🎯</span>
+          </div>
+          <h2 class="stat-value">75%</h2>
+        </div>
+      </section>
+
+      <!-- Today's Activity Section -->
+      <section class="activity-section">
+        <div class="section-header">
+          <h2>Today's Activity</h2>
+          <button id="addSessionBtn" class="btn-primary">+ Log Session</button>
+        </div>
+
+        <div id="activityList" class="activity-list">
+          <article class="activity-item">
+            <div class="activity-left">
+              <div class="activity-icon">🏃</div>
+              <div>
+                <h3>Running</h3>
+                <p>35 mins • Cardio</p>
+              </div>
+            </div>
+            <span class="activity-time">07:30 AM</span>
+          </article>
+
+          <article class="activity-item">
+            <div class="activity-left">
+              <div class="activity-icon">💪</div>
+              <div>
+                <h3>Upper Body</h3>
+                <p>4 sets • 12 reps</p>
+              </div>
+            </div>
+            <span class="activity-time">06:15 PM</span>
+          </article>
+        </div>
+      </section>
+            <!-- Profile Section (Hidden by default) -->
+      <section id="profileSection" class="profile-section hidden">
+        <div class="profile-card">
+          <div class="profile-top">
+            <div class="avatar profile-avatar">A</div>
+            <div>
+              <h2 id="profileNameDisplay">Alex</h2>
+              <p class="subtitle">Fitness & Routine Tracker</p>
+            </div>
+          </div>
+
+          <form id="profileForm" class="session-form">
+            <label>
+              Display Name
+              <input type="text" id="profileNameInput" value="Alex" maxlength="30" required>
+            </label>
+            <label>
+              Weekly Workout Goal (sessions)
+              <input type="number" id="weeklyGoalInput" value="5" min="1" max="21" required>
+            </label>
+            <button type="submit" class="btn-primary full-width">Update Profile</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation (Mobile) / Top Bar Nav (Desktop) -->
+    <nav class="bottom-nav">
+      <a href="#" class="nav-item active">
+        <span>🏠</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item">
+        <span>📋</span>
+        <span>Log</span>
+      </a>
+      <a href="#" class="nav-item">
+        <span>📊</span>
+        <span>Analytics</span>
+      </a>
+      <a href="#" class="nav-item">
+        <span>👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+  <!-- Log Session Modal -->
+  <div id="sessionModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Log New Session</h3>
+        <button id="closeModalBtn" class="close-btn">&times;</button>
+      </div>
+      <form id="sessionForm" class="session-form">
+        <label>
+          Activity Name
+          <input type="text" id="activityName" placeholder="e.g. Chest & Triceps" required>
+        </label>
+        <label>
+          Category
+          <select id="activityCategory">
+            <option value="Strength">Strength 💪</option>
+            <option value="Cardio">Cardio 🏃</option>
+            <option value="Mobility">Mobility 🧘</option>
+          </select>
+        </label>
+        <label>
+          Duration (minutes)
+          <input type="number" id="activityMinutes" placeholder="45" min="1" max="300" required>
+        </label>
+        <button type="submit" class="btn-primary full-width">Save Session</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
