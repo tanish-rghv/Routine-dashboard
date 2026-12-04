@@ -1,167 +1,382 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Dashboard</title>
+  <meta name="theme-color" content="#0b0d17">
+  <meta name="description" content="Track your workouts, daily activities, goals, and fitness progress.">
+
+  <title>Routine Dashboard</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <div class="app-wrapper">
+
     <!-- Top Header -->
     <header class="top-header">
       <div>
-        <h1>My Dashboard</h1>
-        <p class="subtitle">Welcome back, Alex!</p>
+        <h1>Routine Dashboard</h1>
+        <p class="subtitle">Welcome back, User!</p>
       </div>
-      <div class="avatar">A</div>
+
+      <div class="avatar" aria-label="User profile">U</div>
     </header>
+
 
     <!-- Main Content -->
     <main class="main-content">
-      <!-- 4 Metric Cards -->
-      <section class="stats-grid">
+
+      <!-- Dashboard Statistics -->
+      <section class="stats-grid" aria-label="Workout statistics">
+
         <div class="stat-card card-blue">
           <div class="card-top">
             <span class="stat-label">Workouts This Week</span>
-            <span class="card-icon">🏋️</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>
+                <path d="M3 12h3.5M17.5 12H21"/>
+              </svg>
+            </span>
           </div>
-          <h2 class="stat-value">4</h2>
+          <h2 class="stat-value"></h2>
         </div>
 
         <div class="stat-card card-teal">
           <div class="card-top">
             <span class="stat-label">Active Streak</span>
-            <span class="card-icon">🔥</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22c4.4 0 7-3.1 7-7 0-2.7-1.5-4.7-3.8-6.5.2 2-1 3.2-2.2 3.8.2-4-1.5-7.1-4.5-10.3.2 4.3-1 6.1-2.5 8.3C4.8 12 5 13.7 5 15c0 4 2.8 7 7 7Z"/>
+                <path d="M12 22c-2 0-3.5-1.5-3.5-3.5 0-1.5.9-2.7 2.3-4.1.3 1.5 1.1 2.3 2.2 2.8.8.5 1.5 1.3 1.5 2.5 0 1.3-1 2.3-2.5 2.3Z"/>
+              </svg>
+            </span>
           </div>
-          <h2 class="stat-value">12 Days</h2>
+          <h2 class="stat-value"></h2>
         </div>
 
         <div class="stat-card card-purple">
           <div class="card-top">
             <span class="stat-label">Total Minutes</span>
-            <span class="card-icon">⏱️</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+              </svg>
+            </span>
           </div>
-          <h2 class="stat-value">255</h2>
+          <h2 class="stat-value"></h2>
         </div>
 
         <div class="stat-card card-orange">
           <div class="card-top">
             <span class="stat-label">Goal Progress</span>
-            <span class="card-icon">🎯</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="12" cy="12" r="1"/>
+              </svg>
+            </span>
           </div>
-          <h2 class="stat-value">75%</h2>
+          <h2 class="stat-value"></h2>
         </div>
+
       </section>
 
-      <!-- Today's Activity Section -->
+
+      <!-- Recent Activity -->
       <section class="activity-section">
+
         <div class="section-header">
-          <h2>Today's Activity</h2>
-          <button id="addSessionBtn" class="btn-primary">+ Log Session</button>
+          <h2>Recent Activity</h2>
+
+          <button
+            type="button"
+            id="addSessionBtn"
+            class="btn-primary"
+          >
+            + Log Session
+          </button>
         </div>
 
         <div id="activityList" class="activity-list">
-          <article class="activity-item">
-            <div class="activity-left">
-              <div class="activity-icon">🏃</div>
-              <div>
-                <h3>Running</h3>
-                <p>35 mins • Cardio</p>
-              </div>
-            </div>
-            <span class="activity-time">07:30 AM</span>
-          </article>
-
-          <article class="activity-item">
-            <div class="activity-left">
-              <div class="activity-icon">💪</div>
-              <div>
-                <h3>Upper Body</h3>
-                <p>4 sets • 12 reps</p>
-              </div>
-            </div>
-            <span class="activity-time">06:15 PM</span>
-          </article>
+          <!-- Activities will be added dynamically by JavaScript -->
         </div>
+
       </section>
-            <!-- Profile Section (Hidden by default) -->
-      <section id="profileSection" class="profile-section hidden">
-        <div class="profile-card">
-          <div class="profile-top">
-            <div class="avatar profile-avatar">A</div>
+
+
+      <!-- Analytics Section -->
+      <section
+        id="analyticsSection"
+        class="analytics-section hidden"
+        aria-label="Workout analytics"
+      >
+
+        <div class="analytics-heading">
+          <h2>Weekly Analytics</h2>
+          <p id="analyticsWeekLabel">This Week</p>
+        </div>
+
+
+        <!-- Weekly Summary -->
+        <div class="analytics-summary">
+
+          <div class="analytics-card">
+            <span class="analytics-card-label">Total Sessions</span>
+            <h3 id="analyticsSessions">0</h3>
+            <span class="analytics-card-note">This week</span>
+          </div>
+
+          <div class="analytics-card">
+            <span class="analytics-card-label">Total Minutes</span>
+            <h3 id="analyticsMinutes">0</h3>
+            <span class="analytics-card-note">This week</span>
+          </div>
+
+        </div>
+
+
+        <!-- Weekly Activity Chart -->
+        <div class="analytics-panel">
+
+          <div class="analytics-panel-heading">
             <div>
-              <h2 id="profileNameDisplay">Alex</h2>
-              <p class="subtitle">Fitness & Routine Tracker</p>
+              <h3>Activity Overview</h3>
+              <p>Sessions completed each day</p>
+            </div>
+          </div>
+
+          <div
+            id="analyticsChart"
+            class="analytics-chart"
+            aria-label="Weekly workout activity chart"
+            role="img"
+          >
+            <!-- Chart bars are generated by JavaScript -->
+          </div>
+
+        </div>
+
+
+        <!-- Weekly Goal -->
+        <div class="analytics-panel goal-panel">
+
+          <div class="goal-heading">
+            <div>
+              <h3>Weekly Goal</h3>
+              <p id="analyticsGoalText">0 of 5 sessions completed</p>
+            </div>
+
+            <h3 id="analyticsGoal">0%</h3>
+          </div>
+
+          <div
+            class="analytics-progress-track"
+            role="progressbar"
+            aria-label="Weekly goal progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            id="analyticsProgressTrack"
+          >
+            <div
+              id="analyticsProgressBar"
+              class="analytics-progress-bar"
+            ></div>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- Profile Section -->
+      <section
+        id="profileSection"
+        class="profile-section hidden"
+      >
+
+        <div class="profile-card">
+
+          <div class="profile-top">
+            <div class="avatar profile-avatar">U</div>
+
+            <div>
+              <h2 id="profileNameDisplay">User</h2>
+              <p class="subtitle">Fitness &amp; Routine Tracker</p>
             </div>
           </div>
 
           <form id="profileForm" class="session-form">
-            <label>
+
+            <label for="profileNameInput">
               Display Name
-              <input type="text" id="profileNameInput" value="Alex" maxlength="30" required>
+
+              <input
+                type="text"
+                id="profileNameInput"
+                value="User"
+                maxlength="30"
+                autocomplete="name"
+                required
+              >
             </label>
-            <label>
+
+            <label for="weeklyGoalInput">
               Weekly Workout Goal (sessions)
-              <input type="number" id="weeklyGoalInput" value="5" min="1" max="21" required>
+
+              <input
+                type="number"
+                id="weeklyGoalInput"
+                value="5"
+                min="1"
+                max="21"
+                required
+              >
             </label>
-            <button type="submit" class="btn-primary full-width">Update Profile</button>
+
+            <button
+              type="submit"
+              class="btn-primary full-width"
+            >
+              Update Profile
+            </button>
+
           </form>
+
         </div>
+
       </section>
 
     </main>
 
-    <!-- Bottom Navigation (Mobile) / Top Bar Nav (Desktop) -->
-    <nav class="bottom-nav">
-      <a href="#" class="nav-item active">
-        <span>🏠</span>
+
+    <!-- Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+
+      <a href="#" class="nav-item active" aria-label="Dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>
+        </svg>
         <span>Dashboard</span>
       </a>
-      <a href="#" class="nav-item">
-        <span>📋</span>
+
+      <a href="#" class="nav-item" aria-label="Log">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 4h8M9 2h6v4H9z"/>
+          <rect x="5" y="4" width="14" height="18" rx="2"/>
+          <path d="M9 12h6M9 16h6"/>
+        </svg>
         <span>Log</span>
       </a>
-      <a href="#" class="nav-item">
-        <span>📊</span>
+
+      <a href="#" class="nav-item" aria-label="Analytics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19V5M4 19h17"/>
+          <path d="m7 15 4-4 3 2 6-7"/>
+        </svg>
         <span>Analytics</span>
       </a>
-      <a href="#" class="nav-item">
-        <span>👤</span>
+
+      <a href="#" class="nav-item" aria-label="Profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21a8 8 0 0 1 16 0"/>
+        </svg>
         <span>Profile</span>
       </a>
+
     </nav>
+
   </div>
+
+
   <!-- Log Session Modal -->
-  <div id="sessionModal" class="modal-overlay hidden">
+  <div
+    id="sessionModal"
+    class="modal-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sessionModalTitle"
+  >
+
     <div class="modal-box">
+
       <div class="modal-header">
-        <h3>Log New Session</h3>
-        <button id="closeModalBtn" class="close-btn">&times;</button>
+        <h3 id="sessionModalTitle">Log New Session</h3>
+
+        <button
+          type="button"
+          id="closeModalBtn"
+          class="close-btn"
+          aria-label="Close dialog"
+        >
+          &times;
+        </button>
       </div>
+
+
       <form id="sessionForm" class="session-form">
-        <label>
+
+        <label for="activityName">
           Activity Name
-          <input type="text" id="activityName" placeholder="e.g. Chest & Triceps" required>
+
+          <input
+            type="text"
+            id="activityName"
+            placeholder="e.g. Chest & Triceps"
+            maxlength="50"
+            required
+          >
         </label>
-        <label>
+
+
+        <label for="activityCategory">
           Category
+
           <select id="activityCategory">
             <option value="Strength">Strength 💪</option>
             <option value="Cardio">Cardio 🏃</option>
             <option value="Mobility">Mobility 🧘</option>
           </select>
         </label>
-        <label>
+
+
+        <label for="activityMinutes">
           Duration (minutes)
-          <input type="number" id="activityMinutes" placeholder="45" min="1" max="300" required>
+
+          <input
+            type="number"
+            id="activityMinutes"
+            placeholder="45"
+            min="1"
+            max="300"
+            required
+          >
         </label>
-        <button type="submit" class="btn-primary full-width">Save Session</button>
+
+
+        <button
+          type="submit"
+          class="btn-primary full-width"
+        >
+          Save Session
+        </button>
+
       </form>
+
     </div>
+
   </div>
 
+
   <script src="app.js"></script>
+
 </body>
 </html>
